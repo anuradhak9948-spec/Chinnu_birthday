@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Chinnu!</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Georgia,serif;color:#fff;
+ background:linear-gradient(135deg,#17152f,#40264e,#873e60);
+ text-align:center;overflow-x:hidden;
+}
+section{padding:55px 20px;min-height:90vh;
+ display:flex;flex-direction:column;justify-content:center;align-items:center}
+h1{font-size:clamp(2.5rem,9vw,4.5rem);color:#ffd6a5}
+h2{color:#ffcfb3;font-size:2rem}
+p{font-size:1.1rem;line-height:1.8;max-width:650px}
+button{
+ border:0;border-radius:30px;padding:14px 25px;margin:10px;
+ background:#ffb6c1;color:#351d3c;font-size:1rem;
+ font-weight:bold;cursor:pointer;
+}
+button:hover{transform:scale(1.05)}
+.card{
+ background:#ffffff16;border:1px solid #ffffff40;
+ border-radius:22px;padding:25px;max-width:650px;width:100%;
+ box-shadow:0 10px 35px #0003;
+}
+.gift{font-size:100px;animation:bounce 1.5s infinite}
+@keyframes bounce{50%{transform:translateY(-15px)}}
+.cake{font-size:110px;margin:15px}
+.photo{
+ width:100%;max-width:420px;height:300px;object-fit:cover;
+ border-radius:20px;border:4px solid #ffd6a5;
+ background:#ffffff20;
+}
+#caption{color:#ffd6a5;font-size:1.2rem}
+.hidden{display:none}
+.fade{animation:fade 1s}
+@keyframes fade{from{opacity:0;transform:translateY(15px)}
+to{opacity:1;transform:translateY(0)}}
+.heart{position:fixed;bottom:-30px;animation:float 6s linear infinite;pointer-events:none}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<section id="welcome">
+ <div class="gift">🎁</div>
+ <h1>Happy Birthday Chinnu!</h1>
+ <p>A little surprise made with lots of love, memories and a tiny bit of madness. ❤️</p>
+ <button onclick="show('surprise')">OPEN YOUR GIFT 🎀</button>
+</section>
+
+<section id="surprise" class="hidden">
+ <div class="card fade">
+  <h2>Surpriseee! 🎉</h2>
+  <div class="gift">🎁✨</div>
+  <p>Another year older, another year of making us proud!</p>
+  <button onclick="show('memories')">LET'S GO THROUGH MEMORIES 📸</button>
+ </div>
+</section>
+
+<section id="memories" class="hidden">
+ <h2>Our Memory Lane 📸</h2>
+ <div class="card">
+  <img id="photo" class="photo" src="photo1.jpg" alt="Chinnu's memory">
+  <p id="caption">Little Chinnu 🧸</p>
+  <button onclick="previous()">← Previous</button>
+  <button onclick="next()">Next →</button>
+ </div>
+ <p>Every picture has a story. Every story is a memory worth keeping. ❤️</p>
+ <button onclick="show('cake')">NEXT SURPRISE 🎂</button>
+</section>
+
+<section id="cake" class="hidden">
+ <h2>A Birthday Cake Just For You! 🎂</h2>
+ <div class="cake" id="cakeEmoji">🎂🕯️</div>
+ <p>Make a wish, Chinnu!</p>
+ <button onclick="blow()">BLOW THE CANDLES! 🌬️</button>
+ <p id="wish"></p>
+ <button onclick="show('messages')">OPEN YOUR MESSAGES 💌</button>
+</section>
+
+<section id="messages" class="hidden">
+ <h2>A Message From Your Family 💗</h2>
+ <div class="card">
+  <h2>From Maa & Paa 🫂</h2>
+  <p>Happy Birthday Chinnu 🎉 May God bless youu🙌🏼 We miss you a lot Chinnu.. Always stay healthy and Happy Always take care of yourself Eat well Sleep well 🫂✨ Cheers to your another year as our beloved son🥂🧿Love youu Chinnu 💗</p>
+ </div>
+ <br>
+ <div class="card">
+  <h2>From Me 😜</h2>
+  <p>Happy birthday to the brother who always shows up when it counts.🫂 Hope this year brings you peace, joy, and plenty to celebrate.✨🥂Your the besttt..Growing up with you was my favorite adventure😜 No Nazar is gonna stop your success🧿.Miss youu a lot Chinnu 😭 and love you soo much my comrade💗✨</p>
+ </div>
+ <button onclick="show('final')">ONE LAST THING... 💝</button>
+</section>
+
+<section id="final" class="hidden">
+ <h1>Forever Our Chinnu ❤️</h1>
+ <div style="font-size:80px">🫂💗✨</div>
+ <h2>Keep growing. Keep shining.</h2>
+ <p>No matter how old you get, you'll always be our beloved Chinnu.</p>
+ <p>HAPPY BIRTHDAYYYYY! 🎂🎉</p>
+ <button onclick="show('welcome')">WATCH AGAIN ↻</button>
+</section>
+
+<script>
+const slides=[
+ ["photo1.jpg","Little Chinnu 🧸"],
+ ["photo2.jpg","Growing up memories 💗"],
+ ["photo3.jpg","Teenage era 😎"],
+ ["photo4.jpg","The adventures ✨"],
+ ["photo5.jpg","Our favourite moments 🫂"],
+ ["photo6.jpg","More memories to keep ❤️"],
+ ["photo7.jpg","Always our Chinnu 🎉"]
+];
+let current=0;
+function show(id){
+ document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+function displayPhoto(){
+ document.getElementById("photo").src=slides[current][0];
+ document.getElementById("caption").textContent=slides[current][1];
+}
+function next(){current=(current+1)%slides.length;displayPhoto()}
+function previous(){current=(current-1+slides.length)%slides.length;displayPhoto()}
+function blow(){
+ document.getElementById("cakeEmoji").textContent="🎂";
+ document.getElementById("wish").textContent="Your wish is on its way! ✨";
+ confetti();
+}
+function confetti(){
+ for(let i=0;i<35;i++){
+  let h=document.createElement("div");
+  h.className="heart";h.textContent=["💗","✨","🎉","❤️"][i%4];
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(3+Math.random()*4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+ }
+}
+setInterval(()=>{if(Math.random()>.5)confetti()},5000);
+</script>
+</body>
+  </html>
+  
